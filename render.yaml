@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: lunaris-ai-stem
+    runtime: docker
+    plan: pro
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: STEM_MODE
+        value: ai
+      - key: MAX_SECONDS
+        value: '180'
+      - key: APP_PASSWORD
+        sync: false
